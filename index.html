@@ -79,6 +79,141 @@
       transform: translate(-50%, -50%) scale(1.15);
     }
 
+    /* Fisarmoniche: completamente chiuse di default */
+    .accordion-content {
+      display: none;
+      padding: 0;
+    }
+    .accordion-item.open .accordion-content {
+      display: block;
+      padding: 0 1rem 1rem 1rem;
+    }
+    .accordion-icon {
+      transition: transform 0.2s ease;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    input[type="range"] {
+      accent-color: #4A89B8;
+    }
+    .truss-member {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .truss-member:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skyLight selection:text-ink">
+
+  <!-- =========================================================
+       1. HEADER MINIMALE
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-bgMain/95 backdrop-blur-md border-b border-skyBorder">
+    <!-- Barra di avanzamento lettura -->
+    <div id="readProgress" class="h-1 bg-skyAccent w-0 transition-all duration-150"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-md bg-skyAccent text-white flex items-center justify-center">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 18h20M4 18l4-9 4 9 4-9 4 9M8 9h8"/>
+          </svg>
+        </span>
+        <span class="font-semibold text-sm sm:text-base text-ink tracking-tight">
+          Ponti a traliccio
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-inkMuted">
+        <a href="#basi" class="hover:text-skyDark transition-colors">Le basi</a>
+        <a href="#ponti" class="hover:text-skyDark transition-colors">I 5 ponti</a>
+        <a href="#storia" class="hover:text-skyDark transition-colors">Storia e materiali</a>
+        <a href="#funziona" class="hover:text-skyDark transition-colors">Come funzionano</a>
+        <a href="#arte" class="hover:text-skyDark transition-colors">Storia dell'arte</a>
+        <a href="#fonti" class="hover:text-skyDark transition-colors">Fonti</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <input id="siteSearch" type="search" placeholder="Cerca..." class="hidden sm:block w-32 lg:w-40 px-3 py-1.5 text-xs bg-white border border-skyBorder rounded-md focus:outline-none focus:ring-2 focus:ring-skyAccent/30" />
+        <button id="menuBtn" class="md:hidden p-2 rounded-md text-ink hover:bg-skySoft" aria-label="Menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden bg-white border-b border-skyBorder px-4 py-3 space-y-2 text-sm">
+      <a href="#basi" class="block py-1 hover:text-skyDark">Le basi</a>
+      <a href="#ponti" class="block py-1 hover:text-skyDark">I 5 ponti</a>
+      <a href="#storia" class="block py-1 hover:text-skyDark">Storia e materiali</a>
+      <a href="#funziona" class="block py-1 hover:text-skyDark">Come funzionano</a>
+      <a href="#arte" class="block py-1 hover:text-skyDark">Storia dell'arte</a>
+      <a href="#fonti" class="block py-1 hover:text-skyDark">Fonti</a>
+    </div>
+  </header>
+
+  <a href="#hero" class="fixed bottom-5 right-5 z-40 px-3.5 py-2 rounded-md bg-skyDark text-white text-xs font-medium shadow-sm hover:bg-skyAccent transition-colors">
+    Torna su ↑
+  </a>
+
+  <!-- =========================================================
+       2. HERO
+  ========================================================== -->
+  <section id="hero" class="bg-skySoft border-b border-skyBorder py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="font-mono text-xs uppercase tracking-wide text-skyDark">
+          5ª Liceo Scientifico – Scienze Applicate · Storia dell'arte
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight tracking-tight">
+          I ponti a traliccio metallico in Europa e negli Stati Uniti
+        </h1>
+        <p class="text-sm sm:text-base text-inkMuted max-w-2xl leading-relaxed">
+          Dal primo ponte in ghisa del 1779 ai grandi archi in acciaio dell'inizio del Novecento: come sono nate queste strutture, quali concetti fisici le tengono in piedi e come hanno cambiato il dibattito artistico e architettonico.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#basi" class="inline-flex items-center px-5 py-2.5 rounded-md bg-skyDark text-white text-sm font-medium hover:bg-skyAccent transition-colors">
+            Inizia dalle basi
+          </a>
+          <a href="#ponti" class="inline-flex items-center px-5 py-2.5 rounded-md bg-white border border-skyBorder text-ink text-sm font-medium hover:bg-skyLight/50 transition-colors">
+            Vai ai 5 ponti
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="bg-white rounded-lg border border-skyBorder p-2 shadow-sm">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/4/41/Ironbridge002.JPG"
+            alt="Iron Bridge a Coalbrookdale (1779)"
+            class="w-full h-60 sm:h-68 object-cover rounded"
+            onerror="this.src='https://placehold.co/800x500/EEF5FA/2C5E85?text=Iron+Bridge+1779'"
+          />
+          <figcaption class="px-2 pt-2.5 pb-1 text-xs text-inkMuted flex items-center justify-between gap-2">
+            <span><strong class="text-ink">Iron Bridge, Coalbrookdale</strong> · Wikimedia Commons</span>
+            <span class="font-mono text-skyDark font-medium">1779</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. LE BASI (PREREQUISITI DIDATTICI)
+  ========================================================== -->
+  <section id="basi" class="py-14 sm:py-16 bg-white border-b border-skyBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-wide text-skyDark mb-1">Per iniziare</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Concetti di base per leggere un ponte</h2>
+        <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">
+          Prima di analizzare i cinque esempi storici e i simulatori, ecco i termini essenziali per capire come un ponte si regge in piedi e come sono fatti i suoi elementi.
+        </p>
+      </div>
+
       <figure class="bg-bgMain border border-skyBorder rounded-lg p-3 sm:p-4">
         <div class="w-full overflow-x-auto bg-white rounded-lg border border-skyBorder/60 p-2">
           <!-- Schema tecnico vettoriale SVG integrato: funziona senza file esterni -->
@@ -434,16 +569,47 @@
 
         <div class="grid md:grid-cols-3 gap-4">
           <div class="bg-skyDark text-white p-5 rounded-lg">
-            <div class="font-mono text-xl font-bold text-skyLight">σ = F / A</div>
-            <p class="text-xs text-white/85 mt-2 leading-relaxed"><strong>Tensione normale (o sforzo):</strong> forza <em>F</em> applicata perpendicolarmente a una sezione divisa per l'area <em>A</em> della sezione stessa. Si misura in Pascal (Pa = N/m²).</p>
-          </div>
-          <div class="bg-skyDark text-white p-5 rounded-lg">
-            <div class="font-mono text-xl font-bold text-skyLight">ε = ΔL / L₀</div>
-            <p class="text-xs text-white/85 mt-2 leading-relaxed"><strong>Deformazione:</strong> rapporto tra l'allungamento (o accorciamento) <em>ΔL</em> e la lunghezza iniziale <em>L₀</em>. È un numero puro, senza unità di misura.</p>
-          </div>
-          <div class="bg-skyDark text-white p-5 rounded-lg">
             <div class="font-mono text-xl font-bold text-skyLight">σ = E · ε</div>
             <p class="text-xs text-white/85 mt-2 leading-relaxed"><strong>Legge di Hooke:</strong> finché il materiale resta elastico (non si deforma per sempre), lo sforzo cresce in modo proporzionale alla deformazione. <em>E</em> è il modulo di Young.</p>
+          </div>
+        </div>
+
+        <!-- Mini-simulatore interattivo della Legge di Hooke -->
+        <div class="bg-white border border-skyBorder rounded-lg p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase text-skyDark font-semibold">Simulatore rapido</span>
+              <h4 class="text-sm font-bold text-ink">Metti alla prova Ghisa, Ferro battuto e Acciaio</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setMatSim('ghisa')" id="mat-ghisa" class="px-3 py-1 rounded text-xs font-medium bg-skyDark text-white">Ghisa</button>
+              <button type="button" onclick="setMatSim('ferro')" id="mat-ferro" class="px-3 py-1 rounded text-xs font-medium bg-skySoft border border-skyBorder text-ink">Ferro battuto</button>
+              <button type="button" onclick="setMatSim('acciaio')" id="mat-acciaio" class="px-3 py-1 rounded text-xs font-medium bg-skySoft border border-skyBorder text-ink">Acciaio</button>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-6 space-y-2">
+              <div class="flex justify-between text-xs font-medium">
+                <label for="matForce">Forza applicata F (su sezione 100 cm²)</label>
+                <span id="matForceVal" class="font-mono text-skyDark font-semibold">400 kN</span>
+              </div>
+              <input id="matForce" type="range" min="50" max="1200" step="25" value="400" class="w-full cursor-pointer" />
+              <div class="flex gap-2 pt-1">
+                <button type="button" onclick="setMatMode('trazione')" id="mmode-trazione" class="px-2.5 py-1 rounded text-[11px] font-medium bg-tensRed text-white">Trazione (tira)</button>
+                <button type="button" onclick="setMatMode('compressione')" id="mmode-compressione" class="px-2.5 py-1 rounded text-[11px] font-medium bg-skySoft border border-skyBorder text-ink">Compressione (schiaccia)</button>
+              </div>
+            </div>
+            <div class="sm:col-span-6 bg-skySoft border border-skyBorder rounded-md p-3.5 space-y-1.5 text-xs">
+              <div class="flex justify-between font-mono">
+                <span class="text-inkMuted">Sforzo σ = F/A:</span>
+                <strong id="matSigma" class="text-ink">40 MPa</strong>
+              </div>
+              <div class="flex justify-between font-mono">
+                <span class="text-inkMuted">Deformazione ε:</span>
+                <strong id="matEps" class="text-ink">0,040%</strong>
+              </div>
+              <div id="matStatus" class="pt-1 font-medium text-emerald-700">Comportamento elastico sicuro</div>
+            </div>
           </div>
         </div>
 
@@ -723,12 +889,14 @@
         </p>
         <div class="grid md:grid-cols-2 gap-5">
           <div class="bg-white rounded-lg border border-skyBorder overflow-hidden flex flex-col">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Millais_Ruskin.jpg/1280px-Millais_Ruskin.jpg"
-              alt="John Ruskin"
-              class="w-full h-64 object-cover object-top"
-              onerror="this.src='https://placehold.co/800x600/EEF5FA/2C5E85?text=John+Ruskin'"
-            />
+            <div class="w-full aspect-[4/3] bg-skySoft overflow-hidden">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Millais_Ruskin.jpg/1280px-Millais_Ruskin.jpg"
+                alt="John Ruskin"
+                class="w-full h-full object-cover object-[50%_18%]"
+                onerror="this.src='https://placehold.co/800x600/EEF5FA/2C5E85?text=John+Ruskin'"
+              />
+            </div>
             <div class="p-5 space-y-3 flex-1 flex flex-col">
               <div>
                 <h4 class="font-bold text-base text-ink">John Ruskin (1819–1900)</h4>
@@ -752,12 +920,14 @@
           </div>
 
           <div class="bg-white rounded-lg border border-skyBorder overflow-hidden flex flex-col">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Viollet-le-Duc_Dujardin_%26_Reutlinger.png"
-              alt="Eugène Viollet-le-Duc"
-              class="w-full h-64 object-cover object-top"
-              onerror="this.src='https://placehold.co/800x600/EEF5FA/2C5E85?text=Viollet-le-Duc'"
-            />
+            <div class="w-full aspect-[4/3] bg-skySoft overflow-hidden">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Viollet-le-Duc_Dujardin_%26_Reutlinger.png"
+                alt="Eugène Viollet-le-Duc"
+                class="w-full h-full object-cover object-[50%_15%]"
+                onerror="this.src='https://placehold.co/800x600/EEF5FA/2C5E85?text=Viollet-le-Duc'"
+              />
+            </div>
             <div class="p-5 space-y-3 flex-1 flex flex-col">
               <div>
                 <h4 class="font-bold text-base text-ink">Eugène Viollet-le-Duc (1814–1879)</h4>
@@ -1324,6 +1494,66 @@
     renderLab1Svg();
     updateLab2();
     updateLab3();
+
+    /* 7. BARRA DI AVANZAMENTO LETTURA */
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('readProgress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    /* 8. SIMULATORE MATERIALI (Legge di Hooke) */
+    const matData = {
+      ghisa: { name: 'Ghisa', E: 100, limT: 180, limC: 600 },
+      ferro: { name: 'Ferro battuto', E: 190, limT: 260, limC: 260 },
+      acciaio: { name: 'Acciaio', E: 210, limT: 400, limC: 400 }
+    };
+    let activeMat = 'ghisa';
+    let matMode = 'trazione';
+
+    function setMatSim(key) {
+      activeMat = key;
+      ['ghisa', 'ferro', 'acciaio'].forEach(k => {
+        document.getElementById('mat-' + k).className = k === key
+          ? 'px-3 py-1 rounded text-xs font-medium bg-skyDark text-white'
+          : 'px-3 py-1 rounded text-xs font-medium bg-skySoft border border-skyBorder text-ink';
+      });
+      updateMatSim();
+    }
+
+    function setMatMode(mode) {
+      matMode = mode;
+      document.getElementById('mmode-trazione').className = mode === 'trazione'
+        ? 'px-2.5 py-1 rounded text-[11px] font-medium bg-tensRed text-white'
+        : 'px-2.5 py-1 rounded text-[11px] font-medium bg-skySoft border border-skyBorder text-ink';
+      document.getElementById('mmode-compressione').className = mode === 'compressione'
+        ? 'px-2.5 py-1 rounded text-[11px] font-medium bg-compBlue text-white'
+        : 'px-2.5 py-1 rounded text-[11px] font-medium bg-skySoft border border-skyBorder text-ink';
+      updateMatSim();
+    }
+
+    function updateMatSim() {
+      const fKn = parseInt(document.getElementById('matForce').value, 10);
+      const sigma = fKn / 10; // MPa su sezione 0.01 m²
+      const m = matData[activeMat];
+      const epsPct = (sigma / (m.E * 1000)) * 100;
+      const limit = matMode === 'trazione' ? m.limT : m.limC;
+
+      document.getElementById('matForceVal').textContent = `${fKn} kN`;
+      document.getElementById('matSigma').textContent = `${sigma.toFixed(1).replace('.', ',')} MPa`;
+      document.getElementById('matEps').textContent = `${epsPct.toFixed(3).replace('.', ',')}%`;
+
+      const status = document.getElementById('matStatus');
+      if (sigma > limit) {
+        status.textContent = `Rottura / snervamento! (${m.name} in ${matMode})`;
+        status.className = 'pt-1 font-medium text-tensRed';
+      } else {
+        status.textContent = `Comportamento elastico sicuro (${m.name} in ${matMode})`;
+        status.className = 'pt-1 font-medium text-emerald-700';
+      }
+    }
+    document.getElementById('matForce').addEventListener('input', updateMatSim);
+    updateMatSim();
   </script>
 </body>
 </html>
