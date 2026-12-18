@@ -79,138 +79,151 @@
       transform: translate(-50%, -50%) scale(1.15);
     }
 
-    /* Fisarmoniche: completamente chiuse di default */
-    .accordion-content {
-      display: none;
-      padding: 0;
-    }
-    .accordion-item.open .accordion-content {
-      display: block;
-      padding: 0 1rem 1rem 1rem;
-    }
-    .accordion-icon {
-      transition: transform 0.2s ease;
-    }
-    .accordion-item.open .accordion-icon {
-      transform: rotate(45deg);
-    }
+      <figure class="bg-bgMain border border-skyBorder rounded-lg p-3 sm:p-4">
+        <div class="w-full overflow-x-auto bg-white rounded-lg border border-skyBorder/60 p-2">
+          <!-- Schema tecnico vettoriale SVG integrato: funziona senza file esterni -->
+          <svg viewBox="0 0 1000 500" class="w-full h-auto min-w-[680px]" role="img" aria-label="Anatomia e forze di un ponte a traliccio">
+            <rect x="0" y="0" width="1000" height="500" rx="14" fill="#EEF5FA" />
 
-    input[type="range"] {
-      accent-color: #4A89B8;
-    }
-    .truss-member {
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-    .truss-member:hover {
-      opacity: 0.8;
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-skyLight selection:text-ink">
+            <!-- Titolo e sottotitolo -->
+            <text x="36" y="46" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#2C5E85">ANATOMIA E FORZE DI UN PONTE A TRALICCIO</text>
+            <text x="36" y="68" font-family="Inter, sans-serif" font-size="13" fill="#475569">Schema tecnico didattico con parti strutturali, percorso dei carichi e legenda delle sollecitazioni</text>
 
-  <!-- =========================================================
-       1. HEADER MINIMALE
-  ========================================================== -->
-  <header class="sticky top-0 z-50 bg-bgMain/95 backdrop-blur-md border-b border-skyBorder">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-8 h-8 rounded-md bg-skyAccent text-white flex items-center justify-center">
-          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 18h20M4 18l4-9 4 9 4-9 4 9M8 9h8"/>
+            <!-- Acqua e fondale -->
+            <rect x="190" y="348" width="620" height="46" fill="#CBE7F6" />
+            <line x1="210" y1="364" x2="265" y2="364" stroke="#85C1E2" stroke-width="2" />
+            <line x1="340" y1="378" x2="400" y2="378" stroke="#85C1E2" stroke-width="2" />
+            <line x1="590" y1="364" x2="650" y2="364" stroke="#85C1E2" stroke-width="2" />
+            <line x1="700" y1="379" x2="760" y2="379" stroke="#85C1E2" stroke-width="2" />
+            <rect x="48" y="394" width="904" height="14" fill="#CBD5E1" />
+
+            <!-- Spalle e pila -->
+            <rect x="48" y="250" width="142" height="144" fill="#CBD5E1" stroke="#334155" stroke-width="2" />
+            <rect x="810" y="250" width="142" height="144" fill="#CBD5E1" stroke="#334155" stroke-width="2" />
+            <rect x="480" y="250" width="40" height="122" fill="#94A3B8" stroke="#334155" stroke-width="2" />
+            <rect x="466" y="372" width="68" height="22" fill="#94A3B8" stroke="#334155" stroke-width="2" />
+
+            <!-- Appoggi triangolari -->
+            <polygon points="168,236 154,250 182,250" fill="#2C5E85" stroke="#1E293B" stroke-width="1.5" />
+            <polygon points="500,236 486,250 514,250" fill="#2C5E85" stroke="#1E293B" stroke-width="1.5" />
+            <polygon points="832,236 818,250 846,250" fill="#2C5E85" stroke="#1E293B" stroke-width="1.5" />
+
+            <!-- Impalcato -->
+            <rect x="68" y="222" width="864" height="14" fill="#DCEBF5" stroke="#334155" stroke-width="2" />
+
+            <!-- Meta sinistra: forze (Blu = compressione, Rosso = trazione) -->
+            <!-- Corrente superiore compresso -->
+            <line x1="168" y1="138" x2="500" y2="138" stroke="#2563EB" stroke-width="6" />
+            <!-- Corrente inferiore teso -->
+            <line x1="168" y1="222" x2="500" y2="222" stroke="#C84B31" stroke-width="6" />
+            <!-- Montanti compressi -->
+            <line x1="168" y1="138" x2="168" y2="222" stroke="#2563EB" stroke-width="4" />
+            <line x1="251" y1="138" x2="251" y2="222" stroke="#2563EB" stroke-width="4" />
+            <line x1="334" y1="138" x2="334" y2="222" stroke="#2563EB" stroke-width="4" />
+            <line x1="417" y1="138" x2="417" y2="222" stroke="#2563EB" stroke-width="4" />
+            <line x1="500" y1="138" x2="500" y2="222" stroke="#2563EB" stroke-width="4" />
+            <!-- Diagonali tese -->
+            <line x1="168" y1="138" x2="251" y2="222" stroke="#C84B31" stroke-width="3.5" />
+            <line x1="251" y1="138" x2="334" y2="222" stroke="#C84B31" stroke-width="3.5" />
+            <line x1="417" y1="138" x2="334" y2="222" stroke="#C84B31" stroke-width="3.5" />
+            <line x1="500" y1="138" x2="417" y2="222" stroke="#C84B31" stroke-width="3.5" />
+
+            <!-- Meta destra: anatomia strutturale -->
+            <line x1="500" y1="138" x2="832" y2="138" stroke="#1E3A5F" stroke-width="5" />
+            <line x1="583" y1="138" x2="583" y2="222" stroke="#1E3A5F" stroke-width="3" />
+            <line x1="666" y1="138" x2="666" y2="222" stroke="#1E3A5F" stroke-width="3" />
+            <line x1="749" y1="138" x2="749" y2="222" stroke="#1E3A5F" stroke-width="3" />
+            <line x1="832" y1="138" x2="832" y2="222" stroke="#1E3A5F" stroke-width="3" />
+            <line x1="500" y1="222" x2="583" y2="138" stroke="#4A89B8" stroke-width="2.5" />
+            <line x1="583" y1="138" x2="666" y2="222" stroke="#4A89B8" stroke-width="2.5" />
+            <line x1="666" y1="222" x2="749" y2="138" stroke="#4A89B8" stroke-width="2.5" />
+            <line x1="749" y1="138" x2="832" y2="222" stroke="#4A89B8" stroke-width="2.5" />
+
+            <!-- Nodi -->
+            <g fill="#FFFFFF" stroke="#1E293B" stroke-width="2">
+              <circle cx="168" cy="138" r="4" /><circle cx="251" cy="138" r="4" /><circle cx="334" cy="138" r="4" /><circle cx="417" cy="138" r="4" /><circle cx="500" cy="138" r="4" />
+              <circle cx="168" cy="222" r="4" /><circle cx="251" cy="222" r="4" /><circle cx="334" cy="222" r="4" /><circle cx="417" cy="222" r="4" /><circle cx="500" cy="222" r="4" />
+            </g>
+            <g fill="#1E293B">
+              <circle cx="583" cy="138" r="4" /><circle cx="666" cy="138" r="4" /><circle cx="749" cy="138" r="4" /><circle cx="832" cy="138" r="4" />
+              <circle cx="583" cy="222" r="4" /><circle cx="666" cy="222" r="4" /><circle cx="749" cy="222" r="4" /><circle cx="832" cy="222" r="4" />
+            </g>
+
+            <!-- Carico P -->
+            <rect x="294" y="80" width="80" height="22" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+            <text x="334" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1E293B">CARICO (P)</text>
+            <line x1="334" y1="102" x2="334" y2="128" stroke="#1E293B" stroke-width="3" />
+            <polygon points="334,134 328,124 340,124" fill="#1E293B" />
+
+            <!-- Frecce Compressione -->
+            <text x="334" y="121" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2563EB">COMPRESSIONE (schiaccia)</text>
+            <line x1="178" y1="126" x2="238" y2="126" stroke="#2563EB" stroke-width="2.5" />
+            <polygon points="244,126 235,122 235,130" fill="#2563EB" />
+            <line x1="488" y1="126" x2="428" y2="126" stroke="#2563EB" stroke-width="2.5" />
+            <polygon points="422,126 431,122 431,130" fill="#2563EB" />
+
+            <!-- Frecce Trazione -->
+            <text x="334" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#C84B31">TRAZIONE (tira)</text>
+            <line x1="248" y1="276" x2="188" y2="276" stroke="#C84B31" stroke-width="2.5" />
+            <polygon points="182,276 191,272 191,280" fill="#C84B31" />
+            <line x1="420" y1="276" x2="480" y2="276" stroke="#C84B31" stroke-width="2.5" />
+            <polygon points="486,276 477,272 477,280" fill="#C84B31" />
+
+            <!-- Campate -->
+            <line x1="172" y1="318" x2="496" y2="318" stroke="#2C5E85" stroke-width="1.5" />
+            <text x="334" y="313" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2C5E85">CAMPATA (LUCE)</text>
+            <line x1="504" y1="318" x2="828" y2="318" stroke="#2C5E85" stroke-width="1.5" />
+            <text x="666" y="313" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#2C5E85">CAMPATA 2</text>
+
+            <!-- Etichette con linee di richiamo -->
+            <line x1="115" y1="112" x2="245" y2="136" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="65" y="96" width="98" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="114" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">NODO (cerniera)</text>
+
+            <line x1="636" y1="106" x2="588" y2="136" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="576" y="86" width="122" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="637" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">CORRENTE SUPERIORE</text>
+
+            <line x1="798" y1="106" x2="668" y2="176" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="768" y="86" width="76" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="806" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">MONTANTE</text>
+
+            <line x1="868" y1="138" x2="752" y2="180" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="852" y="120" width="78" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="891" y="134" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">DIAGONALE</text>
+
+            <line x1="726" y1="266" x2="726" y2="236" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="646" y="266" width="160" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="726" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">IMPALCATO (piano stradale)</text>
+
+            <line x1="872" y1="286" x2="840" y2="246" stroke="#2C5E85" stroke-width="1.2" />
+            <rect x="844" y="286" width="68" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="878" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">APPOGGIO</text>
+
+            <rect x="88" y="294" width="62" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="119" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">SPALLA</text>
+
+            <rect x="476" y="408" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="500" y="422" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1E293B">PILA</text>
+
+            <!-- Legenda in basso -->
+            <rect x="36" y="438" width="380" height="46" rx="8" fill="#FFFFFF" stroke="#C6DCEB" />
+            <line x1="56" y1="454" x2="106" y2="454" stroke="#2563EB" stroke-width="5" />
+            <text x="118" y="458" font-family="Inter, sans-serif" font-size="11" fill="#1E293B">Compressione (accorcia l'asta)</text>
+            <line x1="56" y1="471" x2="106" y2="471" stroke="#C84B31" stroke-width="5" />
+            <text x="118" y="475" font-family="Inter, sans-serif" font-size="11" fill="#1E293B">Trazione (allunga l'asta)</text>
+
+            <!-- Box equilibrio statico -->
+            <rect x="576" y="438" width="388" height="46" rx="8" fill="#FFFFFF" stroke="#C6DCEB" />
+            <text x="770" y="456" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2C5E85">Equilibrio statico</text>
+            <text x="770" y="473" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1E293B">ΣFx = 0   ·   ΣFy = 0   ·   ΣM = 0</text>
           </svg>
-        </span>
-        <span class="font-semibold text-sm sm:text-base text-ink tracking-tight">
-          Ponti a traliccio
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm text-inkMuted">
-        <a href="#basi" class="hover:text-skyDark transition-colors">Le basi</a>
-        <a href="#ponti" class="hover:text-skyDark transition-colors">I 5 ponti</a>
-        <a href="#storia" class="hover:text-skyDark transition-colors">Storia e materiali</a>
-        <a href="#funziona" class="hover:text-skyDark transition-colors">Come funzionano</a>
-        <a href="#arte" class="hover:text-skyDark transition-colors">Storia dell'arte</a>
-        <a href="#fonti" class="hover:text-skyDark transition-colors">Fonti</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <input id="siteSearch" type="search" placeholder="Cerca..." class="hidden sm:block w-32 lg:w-40 px-3 py-1.5 text-xs bg-white border border-skyBorder rounded-md focus:outline-none focus:ring-2 focus:ring-skyAccent/30" />
-        <button id="menuBtn" class="md:hidden p-2 rounded-md text-ink hover:bg-skySoft" aria-label="Menu">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div id="mobileNav" class="hidden md:hidden bg-white border-b border-skyBorder px-4 py-3 space-y-2 text-sm">
-      <a href="#basi" class="block py-1 hover:text-skyDark">Le basi</a>
-      <a href="#ponti" class="block py-1 hover:text-skyDark">I 5 ponti</a>
-      <a href="#storia" class="block py-1 hover:text-skyDark">Storia e materiali</a>
-      <a href="#funziona" class="block py-1 hover:text-skyDark">Come funzionano</a>
-      <a href="#arte" class="block py-1 hover:text-skyDark">Storia dell'arte</a>
-      <a href="#fonti" class="block py-1 hover:text-skyDark">Fonti</a>
-    </div>
-  </header>
-
-  <a href="#hero" class="fixed bottom-5 right-5 z-40 px-3.5 py-2 rounded-md bg-skyDark text-white text-xs font-medium shadow-sm hover:bg-skyAccent transition-colors">
-    Torna su ↑
-  </a>
-
-  <!-- =========================================================
-       2. HERO
-  ========================================================== -->
-  <section id="hero" class="bg-skySoft border-b border-skyBorder py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <p class="font-mono text-xs uppercase tracking-wide text-skyDark">
-          5ª Liceo Scientifico – Scienze Applicate · Storia dell'arte
-        </p>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight tracking-tight">
-          I ponti a traliccio metallico in Europa e negli Stati Uniti
-        </h1>
-        <p class="text-sm sm:text-base text-inkMuted max-w-2xl leading-relaxed">
-          Dal primo ponte in ghisa del 1779 ai grandi archi in acciaio dell'inizio del Novecento: come sono nate queste strutture, quali concetti fisici le tengono in piedi e come hanno cambiato il dibattito artistico e architettonico.
-        </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="#basi" class="inline-flex items-center px-5 py-2.5 rounded-md bg-skyDark text-white text-sm font-medium hover:bg-skyAccent transition-colors">
-            Inizia dalle basi
-          </a>
-          <a href="#ponti" class="inline-flex items-center px-5 py-2.5 rounded-md bg-white border border-skyBorder text-ink text-sm font-medium hover:bg-skyLight/50 transition-colors">
-            Vai ai 5 ponti
-          </a>
         </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <figure class="bg-white rounded-lg border border-skyBorder p-2 shadow-sm">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/4/41/Ironbridge002.JPG"
-            alt="Iron Bridge a Coalbrookdale (1779)"
-            class="w-full h-60 sm:h-68 object-cover rounded"
-            onerror="this.src='https://placehold.co/800x500/EEF5FA/2C5E85?text=Iron+Bridge+1779'"
-          />
-          <figcaption class="px-2 pt-2.5 pb-1 text-xs text-inkMuted flex items-center justify-between gap-2">
-            <span><strong class="text-ink">Iron Bridge, Coalbrookdale</strong> · Wikimedia Commons</span>
-            <span class="font-mono text-skyDark font-medium">1779</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       3. LE BASI (PREREQUISITI DIDATTICI)
-  ========================================================== -->
-  <section id="basi" class="py-14 sm:py-16 bg-white border-b border-skyBorder">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-      <div class="max-w-2xl">
-        <p class="font-mono text-xs uppercase tracking-wide text-skyDark mb-1">Per iniziare</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Concetti di base per leggere un ponte</h2>
-        <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">
-          Prima di analizzare i cinque esempi storici e i simulatori, ecco i termini essenziali per capire come un ponte si regge in piedi e come sono fatti i suoi elementi.
-        </p>
-      </div>
+        <figcaption class="px-2 pt-2.5 pb-1 text-xs text-inkMuted flex flex-wrap items-center justify-between gap-2">
+          <span><strong class="text-ink">Anatomia e forze di un ponte a traliccio:</strong> Schema vettoriale integrato direttamente nella pagina (nessun file esterno richiesto)</span>
+          <span class="font-mono text-skyDark">Concetti base</span>
+        </figcaption>
+      </figure>
 
       <div class="grid md:grid-cols-3 gap-5">
         <div class="bg-bgMain border border-skyBorder rounded-lg p-5 space-y-2">
